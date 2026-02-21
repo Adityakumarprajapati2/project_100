@@ -1,0 +1,21 @@
+{
+  "name": "teacher-bot",
+  "version": "1.0.0",
+  "description": "Coding Teacher Bot",
+  "type": "module",
+  "main": "src/server.mjs",
+  "scripts": {
+    "dev": "nodemon src/server.mjs",
+    "start": "node src/server.mjs"
+  },
+  "dependencies": {
+    "@langchain/core": "^1.1.27",
+    "@langchain/openai": "^1.2.9",
+    "cors": "^2.8.6",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
