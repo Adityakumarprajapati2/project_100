@@ -18,26 +18,23 @@ app.get("/", (req, res) => {
 // Chat route
 app.post("/chat", async (req, res) => {
   try {
-    const { input, sessionId } = req.body;
 
-    if (!input) {
-      return res.status(400).json({
-        success: false,
-        error: "Input is required"
-      });
-    }
+      const { message, sessionId } = req.body;
+        const userInput = message;
 
-    const finalSessionId = sessionId || "default-session";
+        if (!userInput) {
+            return res.status(400).json({ error: 'Missing input message' });
+        }
 
-    const response = await chatChain.invoke(
-      { input },
-      { configurable: { sessionId: finalSessionId } }   
-    );
-
-    res.json({
-      success: true,
-      response
-    });
+        const response = await chatChain.invoke(
+            { input: userInput },
+            {
+                configurable: {
+                    sessionId: sessionId || "default_session"
+                }
+            }
+        );
+        res.json({ response });
 
   } catch (error) {
     console.error("REAL ERROR:", error);
